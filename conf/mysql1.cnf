@@ -1,0 +1,28 @@
+[mysqld]
+server_id=1
+bind-address=0.0.0.0
+
+# Plugin — ¡sin duplicar!
+plugin_load_add='group_replication.so'
+
+# Group Replication
+group_replication_group_name="aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+group_replication_start_on_boot=off
+group_replication_local_address="mysql1:33061"
+group_replication_group_seeds="mysql1:33061,mysql2:33061"
+group_replication_bootstrap_group=off
+
+report_host=mysql1
+report_port=3306
+
+# Binlogs y GTID
+log_bin=mysql-bin
+binlog_format=ROW
+enforce_gtid_consistency=ON
+gtid_mode=ON
+master_info_repository=TABLE
+relay_log_info_repository=TABLE
+transaction_write_set_extraction=XXHASH64
+binlog_checksum=NONE
+
+loose-group_replication_ip_whitelist="0.0.0.0/0"

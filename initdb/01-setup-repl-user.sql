@@ -1,0 +1,3 @@
+-- Crear usuario de replicación
+CREATE USER IF NOT EXISTS 'repl'@'%' IDENTIFIED BY 'repl123';
+GRANT REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'repl'@'%';

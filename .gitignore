@@ -1,0 +1,4 @@
+data/mysql1/*
+data/mysql2/*
+!data/mysql1/.gitkeep
+!data/mysql2/.gitkeep
